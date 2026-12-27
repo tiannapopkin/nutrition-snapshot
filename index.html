@@ -404,13 +404,13 @@
     // above = High), and whether the card gets a chart.
     var LABS = [
       { key: "albumin", title: "Albumin", decimals: 1, guideline: { below: 3.5 }, chart: true },
-      { key: "hemoglobin", title: "Hemoglobin", decimals: 1, guideline: "hemoglobin" },
+      { key: "hemoglobin", title: "Hemoglobin", decimals: 1, guideline: "hemoglobin", chart: true },
       { key: "glucose", title: "Glucose", decimals: 0, guideline: { below: 70, above: 140 }, chart: true },
       { key: "triglycerides", title: "Triglycerides", decimals: 0, guideline: { above: 150 }, chart: true },
-      { key: "potassium", title: "Potassium", decimals: 1, guideline: { below: 3.5, above: 5.0 } },
-      { key: "bun", title: "BUN (urea nitrogen)", decimals: 0, guideline: { below: 7, above: 20 } },
-      { key: "creatinine", title: "Creatinine", decimals: 2, guideline: "creatinine" },
-      { key: "alt", title: "ALT (liver)", decimals: 0, guideline: { above: 56 } },
+      { key: "potassium", title: "Potassium", decimals: 1, guideline: { below: 3.5, above: 5.0 }, chart: true },
+      { key: "bun", title: "BUN (urea nitrogen)", decimals: 0, guideline: { below: 7, above: 20 }, chart: true },
+      { key: "creatinine", title: "Creatinine", decimals: 2, guideline: "creatinine", chart: true },
+      { key: "alt", title: "ALT (liver)", decimals: 0, guideline: { above: 56 }, chart: true },
       { key: "magnesium", title: "Magnesium", decimals: 1, guideline: { below: 1.7, above: 2.2 }, chart: true },
       { key: "phosphorus", title: "Phosphorus", decimals: 1, guideline: { below: 2.5, above: 4.5 }, chart: true }
     ];
@@ -802,9 +802,9 @@
     }
 
     // One lab card. Reads valueQuantity (value and unit) of the newest result.
-    // Labs marked chart: true (albumin, glucose, triglycerides) draw up to 6
+    // Labs marked chart: true (all ten) with 2 or more results draw up to 6
     // results with the guideline cut-off as a dashed line and a trend line.
-    // Other labs show the previous result, e.g. "Previous: 4.4 g/dL · May 2019".
+    // A lab without chart: true shows the previous result, e.g. "Previous: 4.4 g/dL · May 2019".
     function labCard(lab, observations) {
       var newest = latest(observations);
       var guideline = lab.guideline === "hemoglobin" ? hemoglobinGuideline()
@@ -984,7 +984,13 @@
       lines.forEach(function (line) {
         var ly = y(line.value);
         svg += '<line x1="' + left + '" x2="' + (W - right) + '" y1="' + ly + '" y2="' + ly + '" stroke="#8a1f1f" stroke-dasharray="4 3" stroke-width="1"/>';
-        svg += '<text x="' + (W - right - 2) + '" y="' + (line.label.indexOf("Low") === 0 ? ly + 10 : ly - 3) + '" text-anchor="end" font-size="9" fill="#8a1f1f">' + line.label + fmt(line.value) + '</text>';
+        // Put the label at the end where the readings are farther from it, so
+        // the trend line does not run through the words.
+        var labelY = line.label.indexOf("Low") === 0 ? ly + 10 : ly - 3;
+        var gap = function (some) { return Math.min.apply(null, some.map(function (p) { return Math.abs(y(p.value) - (labelY - 3)); })); };
+        var half = Math.ceil(points.length / 2);
+        var atLeft = gap(points.slice(0, half)) > gap(points.slice(-half));
+        svg += '<text x="' + (atLeft ? left + 4 : W - right - 2) + '" y="' + labelY + '" text-anchor="' + (atLeft ? "start" : "end") + '" font-size="9" fill="#8a1f1f">' + line.label + fmt(line.value) + '</text>';
       });
       svg += '<polyline fill="none" stroke="#0a5ea8" stroke-width="2" points="' +
         points.map(function (p, i) { return x(i).toFixed(1) + "," + y(p.value).toFixed(1); }).join(" ") + '"/>';
