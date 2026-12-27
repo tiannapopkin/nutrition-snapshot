@@ -100,7 +100,7 @@ Steps:
 
 Where a test has two common codes (for example blood vs serum), both are requested in one search.
 
-**How the resources relate:** every Observation and MedicationRequest points to its patient through `subject`, and every NutritionOrder through `patient` (for example `"Patient/5213772"`). The app searches with `client.patient.id`, the patient selected during SMART sign-in, never a hardcoded ID, so it only receives the signed-in patient's data. An IV nutrition MedicationRequest points to its Medication through `medicationReference` (`"#tpn"`, a contained resource). In the shared IPS, each resource's patient reference points to the Patient entry in the same document Bundle.
+**How the resources relate:** every Observation and MedicationRequest points to its patient through `subject`, and every NutritionOrder through `patient` (for example `"Patient/5220735"`). The app searches with `client.patient.id`, the patient selected during SMART sign-in, never a hardcoded ID, so it only receives the signed-in patient's data. An IV nutrition MedicationRequest points to its Medication through `medicationReference` (`"#tpn"`, a contained resource). In the shared IPS, each resource's patient reference points to the Patient entry in the same document Bundle.
 
 **How the app uses the responses:**
 
@@ -207,14 +207,14 @@ The built-in sandbox patients are general Synthea records, so none of them looks
 
 | Patient | FHIR id | File | Contents |
 | --- | --- | --- | --- |
-| Grace Whitfield | `Patient/5213772` | `data/demo-patient-grace.json` | 1 Patient; 109 Observations from Jan to Dec 2026 (monthly weight and BMI, height, and 8 rounds of 10 labs, each lab with a `referenceRange` and an `interpretation`); 2 MedicationRequests for home IV nutrition (one completed in October, one active since November), each with a contained Medication listing what is in the bag; 1 NutritionOrder with a diet by mouth and a high-protein supplement; and 4 MedicationRequests for other medicines. |
-| Jordan Ellis | `Patient/5213780` | `data/demo-patient-jordan.json` | 1 Patient with no other data, for the empty state. |
+| Grace Whitfield | `Patient/5220735` | `data/demo-patient-grace.json` | 1 Patient; 109 Observations from Jan to Dec 2026 (monthly weight and BMI, height, and 8 rounds of 10 labs, each lab with a `referenceRange` and an `interpretation`); 2 MedicationRequests for home IV nutrition (one completed in October, one active since November), each with a contained Medication listing what is in the bag; 1 NutritionOrder with a diet by mouth and a high-protein supplement; and 4 MedicationRequests for other medicines. |
+| Jordan Ellis | `Patient/5220743` | `data/demo-patient-jordan.json` | 1 Patient with no other data, for the empty state. |
 
 Grace's story: she lost weight through the first half of 2026, started home IV nutrition in July, and her dose was increased in November. Her magnesium and phosphorus dip after starting, and her triglycerides and ALT rise over time, as nutrition teams watch for.
 
 **How they were made:** each file is a FHIR `transaction` Bundle. It is sent with one `POST` to the server's base URL. The Patient entry uses `urn:uuid` as its `fullUrl`, and every other resource points to that `urn:uuid`, so the server links them to the new Patient id in one step. The Patient and each order carry an identifier (for example `https://github.com/tiannapopkin/nutrition-snapshot|demo-patient-grace`) and use `ifNoneExist`, so sending the file again does not create a second Grace or duplicate orders.
 
-**Why the files are kept here:** the sandbox is shared and public, so anyone can change or delete its data. (A built-in patient this app first used, Ada Lovelace, was deleted by someone else in December 2026, and some built-in patients' labs have changed.) If a custom patient is gone, send its file again as a `POST` to `https://r4.smarthealthit.org/` with `Content-Type: application/fhir+json`, then put the new Patient id in `demoPatients` in `launch.html`. Only resend a file if the patient is gone, because the Observations in Grace's file would otherwise be added twice.
+**Why the files are kept here:** the sandbox is shared and public, so anyone can change or delete its data. (A built-in patient this app first used, Ada Lovelace, was deleted by someone else in December 2026, some built-in patients' labs have changed, and Grace and Jordan themselves were deleted on Dec 25, 2026 and reloaded from these files on Dec 26 with new ids.) If a custom patient is gone, send its file again as a `POST` to `https://r4.smarthealthit.org/` with `Content-Type: application/fhir+json`, then put the new Patient id in `demoPatients` in `launch.html`. Only resend a file if the patient is gone, because the Observations in Grace's file would otherwise be added twice.
 
 ## Files
 
