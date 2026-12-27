@@ -23,7 +23,7 @@ Steps:
 
    | Demo patient | What you will see |
    | --- | --- |
-   | **Mr. Ervin Cummings** | **Start here.** Built-in record that is always in the list: weight and labs with trends, and a current medication. Its results are older, so the Latest labs tile says the newest result is over a year ago. No nutrition plan, so the plan card says none is on file |
+   | **Mr. Ervin Cummings** | **Start here.** Built-in record, not one that users added, so it has stayed through the sandbox cleanups: weight and labs with trends, and a current medication. Its results are older, so the Latest labs tile says the newest result is over a year ago. No nutrition plan, so the plan card says none is on file |
    | **Grace Whitfield** | Custom patient on home IV nutrition, used in the video (**may be missing**, see below): a year of recent results, weight and albumin going down, Low and High markers taken from the record's own ranges, a nutrition plan with IV nutrition, diet, and supplement (plus an earlier IV plan), and four medications |
    | **Mr. Bret Abdul Hayes** | Built-in record with a long medication list, including old prescriptions still marked active, and no nutrition plan |
    | **Mr. Abdul Koepp** | Built-in record with several labs missing ("No results on file for: …") and a diet order added by another sandbox user |
