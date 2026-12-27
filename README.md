@@ -23,11 +23,13 @@ Steps:
 
    | Demo patient | What you will see |
    | --- | --- |
-   | **Grace Whitfield** | Custom patient on home IV nutrition (start here): a year of recent results, weight and albumin going down, Low and High markers taken from the record's own ranges, a nutrition plan with IV nutrition, diet, and supplement (plus an earlier IV plan), and four medications |
-   | **Mr. Ervin Cummings** | Built-in record with older results, so the Latest labs tile says the newest result is over a year ago |
+   | **Mr. Ervin Cummings** | **Start here.** Built-in record that is always in the list: weight and labs with trends, and a current medication. Its results are older, so the Latest labs tile says the newest result is over a year ago. No nutrition plan, so the plan card says none is on file |
+   | **Grace Whitfield** | Custom patient on home IV nutrition, used in the video (**may be missing**, see below): a year of recent results, weight and albumin going down, Low and High markers taken from the record's own ranges, a nutrition plan with IV nutrition, diet, and supplement (plus an earlier IV plan), and four medications |
    | **Mr. Bret Abdul Hayes** | Built-in record with a long medication list, including old prescriptions still marked active, and no nutrition plan |
    | **Mr. Abdul Koepp** | Built-in record with several labs missing ("No results on file for: …") and a diet order added by another sandbox user |
    | **Jordan Ellis** | Custom patient with no results, plan, or medications, so the empty-state message |
+
+   **If Grace or Jordan is not in the list:** the public sandbox regularly deletes patients that users add, so they may be gone when you test. Sign in as **Ervin Cummings** instead, and as **Abdul Koepp** to see a nutrition plan. Everything Grace shows is in the demonstration video, and her data is in `data/demo-patient-grace.json`.
 
    The built-in patients live on a shared public sandbox, so other users can change their data. What they show may differ slightly from this table.
 
@@ -100,7 +102,7 @@ Steps:
 
 Where a test has two common codes (for example blood vs serum), both are requested in one search.
 
-**How the resources relate:** every Observation and MedicationRequest points to its patient through `subject`, and every NutritionOrder through `patient` (for example `"Patient/5220735"`). The app searches with `client.patient.id`, the patient selected during SMART sign-in, never a hardcoded ID, so it only receives the signed-in patient's data. An IV nutrition MedicationRequest points to its Medication through `medicationReference` (`"#tpn"`, a contained resource). In the shared IPS, each resource's patient reference points to the Patient entry in the same document Bundle.
+**How the resources relate:** every Observation and MedicationRequest points to its patient through `subject`, and every NutritionOrder through `patient` (for example `"Patient/5223029"`). The app searches with `client.patient.id`, the patient selected during SMART sign-in, never a hardcoded ID, so it only receives the signed-in patient's data. An IV nutrition MedicationRequest points to its Medication through `medicationReference` (`"#tpn"`, a contained resource). In the shared IPS, each resource's patient reference points to the Patient entry in the same document Bundle.
 
 **How the app uses the responses:**
 
@@ -207,14 +209,14 @@ The built-in sandbox patients are general Synthea records, so none of them looks
 
 | Patient | FHIR id | File | Contents |
 | --- | --- | --- | --- |
-| Grace Whitfield | `Patient/5220735` | `data/demo-patient-grace.json` | 1 Patient; 109 Observations from Jan to Dec 2026 (monthly weight and BMI, height, and 8 rounds of 10 labs, each lab with a `referenceRange` and an `interpretation`); 2 MedicationRequests for home IV nutrition (one completed in October, one active since November), each with a contained Medication listing what is in the bag; 1 NutritionOrder with a diet by mouth and a high-protein supplement; and 4 MedicationRequests for other medicines. |
-| Jordan Ellis | `Patient/5220743` | `data/demo-patient-jordan.json` | 1 Patient with no other data, for the empty state. |
+| Grace Whitfield | `Patient/5223029` | `data/demo-patient-grace.json` | 1 Patient; 109 Observations from Jan to Dec 2026 (monthly weight and BMI, height, and 8 rounds of 10 labs, each lab with a `referenceRange` and an `interpretation`); 2 MedicationRequests for home IV nutrition (one completed in October, one active since November), each with a contained Medication listing what is in the bag; 1 NutritionOrder with a diet by mouth and a high-protein supplement; and 4 MedicationRequests for other medicines. |
+| Jordan Ellis | `Patient/5223036` | `data/demo-patient-jordan.json` | 1 Patient with no other data, for the empty state. |
 
 Grace's story: she lost weight through the first half of 2026, started home IV nutrition in July, and her dose was increased in November. Her magnesium and phosphorus dip after starting, and her triglycerides and ALT rise over time, as nutrition teams watch for.
 
-**How they were made:** each file is a FHIR `transaction` Bundle. It is sent with one `POST` to the server's base URL. The Patient entry uses `urn:uuid` as its `fullUrl`, and every other resource points to that `urn:uuid`, so the server links them to the new Patient id in one step. The Patient and each order carry an identifier (for example `https://github.com/tiannapopkin/nutrition-snapshot|demo-patient-grace`) and use `ifNoneExist`, so sending the file again does not create a second Grace or duplicate orders.
+**How they were made:** each file is a FHIR `transaction` Bundle. It is sent with one `POST` to the server's base URL. The Patient entry uses `urn:uuid` as its `fullUrl`, and every other resource points to that `urn:uuid`, so the server links them to the new Patient id in one step. The Patient and each order carry an identifier (for example `https://github.com/tiannapopkin/nutrition-snapshot|demo-patient-grace`) and all except the NutritionOrder use `ifNoneExist`, so sending the file again does not create a second Grace or duplicate prescriptions. The NutritionOrder leaves it out because the sandbox cleanup can delete Grace but keep her old diet order, and `ifNoneExist` would then match that old order instead of creating one for the new Grace.
 
-**Why the files are kept here:** the sandbox is shared and public, so anyone can change or delete its data. (A built-in patient this app first used, Ada Lovelace, was deleted by someone else in December 2026, some built-in patients' labs have changed, and Grace and Jordan themselves were deleted on Dec 25, 2026 and reloaded from these files on Dec 26 with new ids.) If a custom patient is gone, send its file again as a `POST` to `https://r4.smarthealthit.org/` with `Content-Type: application/fhir+json`, then put the new Patient id in `demoPatients` in `launch.html`. Only resend a file if the patient is gone, because the Observations in Grace's file would otherwise be added twice.
+**Why the files are kept here:** the sandbox is shared and public, so anyone can change or delete its data. (A built-in patient this app first used, Ada Lovelace, was deleted by someone else in December 2026, and some built-in patients' labs have changed.) It also removes patients that users add: Grace and Jordan were deleted around 2 AM Eastern on both Dec 25 and Dec 27, 2026, and reloaded from these files with new ids each time. If a custom patient is gone, send its file again as a `POST` to `https://r4.smarthealthit.org/` with `Content-Type: application/fhir+json`, then put the new Patient id in `demoPatients` in `launch.html`. Only resend a file if the patient is gone, because the Observations and diet order in Grace's file would otherwise be added twice.
 
 ## Files
 
