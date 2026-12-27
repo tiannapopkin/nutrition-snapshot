@@ -35,6 +35,8 @@ Steps:
 
 3. On **Authorize App Launch**, review the requested permissions and select **Approve**.
 4. The browser returns to `index.html`. **Success:** a white **Nutrition Snapshot** bar with the patient's name and **Log out**, a patient banner, and four tabs: **Summary**, **Biometrics**, **Labs**, **Medications**.
+   **Quick check, signed in as Ervin Cummings:** under **Latest results**, select **Hemoglobin**. The **Labs** tab opens, and the Hemoglobin card shows **12.1 g/dL ▼ Low**, dated **Jul 17, 2017**. That value came from the sandbox through the signed-in FHIR request.
+
 5. On **Summary**, read the **key numbers** (weight, BMI, albumin, latest labs), **Your nutrition plan**, and **Latest results**. Select a test name to jump to its tab.
 6. Open **Biometrics** or **Labs**. Hover over or tap a chart point to see its date and value, or focus a chart and use the arrow keys. Use **Last 6 / Last 12 / All** to change the chart range. Open **View all results** or **ⓘ Learn more** on any card.
 7. Open **Medications** to see current prescriptions with directions.
