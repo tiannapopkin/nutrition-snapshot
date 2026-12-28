@@ -64,14 +64,15 @@ Steps:
 - See **what will be shared**, then **share** a SMART Health Link and QR code containing an International Patient Summary (Requirement 6).
 - **Print** or save a clean summary, and switch to **larger text**.
 
-**Changes from the starter app:** the starter showed the signed-in patient's identity, then (after the course prompt) four observations in a table. This version:
+**Changes from the starter app:** the course starter showed the signed-in patient's details, plain lists of their conditions, allergies, medications, immunizations, and results, and a basic International Patient Summary with a SMART Health Link. After the course prompt, it showed four results (height, blood pressure, HDL, LDL) in a table, and the health link was removed. This version:
 
 - refocuses the app on nutrition therapy, with 13 measurements and labs chosen for that purpose
-- adds two more FHIR resources: MedicationRequest (prescriptions and IV nutrition) and NutritionOrder (diet, supplement, and tube feeding)
+- adds a new FHIR resource, NutritionOrder (diet, supplement, and tube feeding), and uses MedicationRequest in a new way: active prescriptions with directions, and IV nutrition shown in the nutrition plan
+- removes the reads the app doesn't use (conditions, allergies, immunizations) and requests only the scopes it needs
 - replaces the table with a portal-style layout (top bar, patient banner, tabs, cards) modeled on MyChart
 - adds interactive SVG charts with range buttons, tooltips, and keyboard support
 - adds High/Low markers, the key numbers row, the nutrition plan card, the Medications tab, the Latest results table, View all results, Learn more notes, print and larger-text options
-- adds the International Patient Summary and SMART Health Link sharing, with a "What will be shared" list
+- rebuilds the International Patient Summary and SMART Health Link sharing around this app's data, with rounded values, medications and nutrition orders, a narrative in every section, and a "What will be shared" list
 - limits sign-in to five demo patients that show every display state, two of them made for this app
 
 ## Requirement 2: FHIR data retrieval and use
