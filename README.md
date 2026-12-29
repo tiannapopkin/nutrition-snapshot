@@ -1,6 +1,6 @@
 # Nutrition Snapshot
 
-A patient-facing SMART on FHIR app for **people on nutrition therapy**: a special diet, oral supplements, tube feeding (enteral nutrition), or IV nutrition (parenteral nutrition). After sign-in, the patient sees their **biometrics**, the **labs nutrition teams watch**, their **current nutrition plan**, and their **medications**, with trends, plain-language explanations, and a **key numbers** row at the top. They can **share it with a new provider through a SMART Health Link and QR code** instead of filling in intake forms.
+A patient-facing SMART on FHIR app for **people on nutrition therapy**: a special diet, oral supplements, tube feeding (enteral nutrition), or IV nutrition (parenteral nutrition). After sign-in, the patient sees their **biometrics**, the **labs nutrition teams watch**, their **current nutrition plan**, and their **medications**, with trends, plain-language explanations, and a **key numbers** row at the top. They can **share it with a new provider through a SMART Health Link and QR code** instead of filling in any intake forms.
 
 It runs as static files on GitHub Pages against the SMART Health IT R4 sandbox, which holds **synthetic patients only**.
 
